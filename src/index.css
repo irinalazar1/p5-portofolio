@@ -1,23 +1,17 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --text: #cfcfcf;
+  --text-h: #f2f2f2;
+  --bg: #0a0a0a;
+  --border: #2a2a2a;
+  --accent: #ff0033;
+  --accent-bg: rgba(255, 0, 51, 0.12);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Arsenal', sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -30,36 +24,11 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
 body {
   margin: 0;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -69,7 +38,7 @@ body {
 h1,
 h2 {
   font-family: var(--heading);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text-h);
 }
 
@@ -82,6 +51,7 @@ h1 {
     margin: 20px 0;
   }
 }
+
 h2 {
   font-size: 24px;
   line-height: 118%;
@@ -91,21 +61,117 @@ h2 {
     font-size: 20px;
   }
 }
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
+code {
   font-family: var(--mono);
   display: inline-flex;
   border-radius: 4px;
   color: var(--text-h);
-}
-
-code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
-  background: var(--code-bg);
+  background: #1a1a1a;
+}
+
+/* ---- Arsenal font utility classes ---- */
+.arsenal-regular {
+  font-family: "Arsenal", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.arsenal-bold {
+  font-family: "Arsenal", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* ---- Loading screen ---- */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--text-h);
+  text-align: center;
+}
+
+.loading-mask {
+  width: 90px;
+  opacity: 0.9;
+}
+
+.loading-title {
+  font-size: 28px;
+  letter-spacing: 4px;
+  margin: 0 0 12px; /* was margin: 0 — this adds space below the name specifically */
+}
+
+.loading-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 380px;
+  margin: 0;
+}
+
+.loading-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.loading-option {
+  font-family: 'Arsenal', sans-serif;
+  background: transparent;
+  border: none;
+  color: var(--text-h);
+  font-size: 15px;
+  padding: 4px 24px; 
+  width: fit-content;
+  cursor: pointer;
+}
+
+.loading-option:hover {
+  background: #f2f2f2;
+  color: #0a0a0a;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0% 100%);
+}
+
+.glitch-strip {
+  animation-name: glitch-strip;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
+}
+
+@keyframes glitch-strip {
+  0%, 33.3%, 43.3%, 66.7%, 76.7%, 100% {
+    transform: none;
+    filter: hue-rotate(0);
+  }
+  33.4%, 43.2% {
+    transform: translateX(var(--glitch-x));
+    filter: hue-rotate(var(--glitch-hue))
+      drop-shadow(2px 3px 0 rgb(255 0 0 / 0.3))
+      drop-shadow(-2px -3px 0 rgb(0 200 255 / 0.3));
+  }
+  66.8%, 76.6% {
+    transform: translateX(calc(var(--glitch-x) * -1));
+  }
+}
+
+.glitch-strip-overlay {
+  animation-name: glitch-strip;
+  animation-iteration-count: 1;
+  animation-timing-function: linear;
 }
